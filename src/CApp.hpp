@@ -12,16 +12,20 @@ class CApp {
         CApp();
         ~CApp() = default;
 
-        int onExceute();
+        int onExecute();
         bool onInit();
         void onEvent(const SDL_Event *event);
         void onLoop();
         void onRender();
         void onExit();
 
+        bool mJustResized = false;
+        Image mImage;
+        Scene mScene;
+
     private:
-        Image m_image;
-        Scene m_scene;
+        static bool onResizeEvent(void *userdata, SDL_Event *event);
+
         bool isRunning;
         SDL_Window *pWindow;
         SDL_Renderer *pRenderer;

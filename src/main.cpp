@@ -2,5 +2,5 @@
 
 int main() {
     CApp app;
-    return app.onExceute();
+    return app.onExecute();
 }

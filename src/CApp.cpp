@@ -1,68 +1,69 @@
 #include "CApp.hpp"
 
-CApp::CApp() {
-    isRunning = true;
-    pWindow = nullptr;
-    pRenderer = nullptr;
+CApp::CApp() : isRunning(true), pWindow(nullptr), pRenderer(nullptr) {}
+
+bool CApp::onResizeEvent(void *userdata, SDL_Event *event) {
+    if (event->type == SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED) {
+        auto *app = static_cast<CApp *>(userdata);
+        app->mImage.resize(event->window.data1, event->window.data2);
+        app->mJustResized = true;
+        app->onRender();
+    }
+    return true;
 }
 
 bool CApp::onInit() {
-    // Start SDL video. Returns true if it worked
-    if (!SDL_Init(SDL_INIT_VIDEO)) {
+    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
         return false;
     }
 
-    int width = 800;
-    int height = 800;
+    int width = 960;
+    int height = 540;
 
-    // Make a window. 0 means no special options
-    pWindow = SDL_CreateWindow("RayTracer", width, height, 0);
-
+    pWindow =
+        SDL_CreateWindow("RayTracer", width, height, SDL_WINDOW_RESIZABLE);
     if (!pWindow) {
         SDL_Log("Window creation failed: %s", SDL_GetError());
-        return false;
-    }
-
-    // Make a renderer for the window. nullptr would choose the best
-    pRenderer = SDL_CreateRenderer(pWindow, nullptr);
-
-    if (!pRenderer) {
-        SDL_Log("Renderer creation failed: %s", SDL_GetError());
-
-        SDL_DestroyWindow(pWindow);
-        pWindow = nullptr;
-
         SDL_Quit();
         return false;
     }
 
-    // Set up the image buffer and draw a test gradient
-    m_image.init(width, height, pRenderer);
+    pRenderer = SDL_CreateRenderer(pWindow, nullptr);
+    if (!pRenderer) {
+        SDL_Log("Renderer creation failed: %s", SDL_GetError());
+        SDL_DestroyWindow(pWindow);
+        pWindow = nullptr;
+        SDL_Quit();
+        return false;
+    }
+
+    SDL_GetWindowSizeInPixels(pWindow, &width, &height);
+    mImage.init(width, height, pRenderer);
+
+    // Runs inside the OS modal resize loop for live updates while dragging
+    SDL_AddEventWatch(onResizeEvent, this);
 
     return true;
 }
 
-// The main loop. Runs until the user closes the window
-int CApp::onExceute() {
-    SDL_Event event;
-
+int CApp::onExecute() {
     if (!onInit()) {
         return -1;
     }
 
+    SDL_Event event;
     while (isRunning) {
-        // Handle all pending events (like close button)
         while (SDL_PollEvent(&event)) {
             onEvent(&event);
         }
-
         onLoop();
-        onRender();
+        if (!mJustResized)
+            onRender();
+        mJustResized = false;
     }
 
     onExit();
-
     return 0;
 }
 
@@ -70,23 +71,21 @@ void CApp::onEvent(const SDL_Event *event) {
     if (event->type == SDL_EVENT_QUIT) {
         isRunning = false;
     }
+    // SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED handled by onResizeEvent
 }
 
 void CApp::onLoop() {}
 
 void CApp::onRender() {
-    // Clear window to black, then draw the image on top
     SDL_SetRenderDrawColor(pRenderer, 0, 0, 0, 255);
     SDL_RenderClear(pRenderer);
-    m_scene.render(m_image);
-    m_image.display();
+    mScene.render(mImage);
+    mImage.display();
     SDL_RenderPresent(pRenderer);
 }
 
-// Clean up everything before exiting
 void CApp::onExit() {
-    // Destroy texture before renderer (renderer owns the texture)
-    m_image.releaseTexture();
+    mImage.releaseTexture();
 
     if (pRenderer) {
         SDL_DestroyRenderer(pRenderer);
