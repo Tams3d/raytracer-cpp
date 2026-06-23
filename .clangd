@@ -1,0 +1,8 @@
+CompileFlags:
+  CompilationDatabase: .
+  Add:
+    - -std=c++23
+    - -Iinclude
+    - -Iextern/SDL3-3.4.10/include
+    - -Wall
+    - -Wextra

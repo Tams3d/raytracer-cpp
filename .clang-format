@@ -1,0 +1,20 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+UseTab: Never
+ColumnLimit: 80
+
+BreakBeforeBraces: Attach
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+
+PointerAlignment: Right
+ReferenceAlignment: Right
+
+NamespaceIndentation: All
+AccessModifierOffset: 4
+IndentAccessModifiers: true
+
+SpaceBeforeParens: ControlStatements
+
+Standard: c++20

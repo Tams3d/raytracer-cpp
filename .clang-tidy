@@ -1,0 +1,37 @@
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-throwing-static-initialization,
+  performance-*,
+  clang-analyzer-*,
+  portability-*,
+  misc-unused-parameters,
+  misc-unused-using-decls,
+  misc-unused-alias-decls,
+  misc-definitions-in-headers,
+  readability-redundant-access-specifiers,
+  readability-redundant-control-flow,
+  readability-redundant-smartptr-get,
+  readability-redundant-string-cstr,
+  readability-redundant-string-init,
+  readability-named-parameter,
+  readability-identifier-naming,
+WarningsAsErrors: ''
+HeaderFilterRegex: ''
+FormatStyle: file
+CheckOptions:
+  bugprone-string-constructor.LargeLength: 1048576
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.StructCase: CamelCase
+  readability-identifier-naming.EnumCase: CamelCase
+  readability-identifier-naming.FunctionCase: camelBack
+  readability-identifier-naming.VariableCase: camelBack
+  readability-identifier-naming.MemberCase: camelBack
+  readability-identifier-naming.MemberSuffix: ''
+  readability-identifier-naming.ConstantCase: UPPER_CASE
+  readability-identifier-naming.EnumConstantCase: CamelCase
+  readability-identifier-naming.GlobalConstantCase: UPPER_CASE
+  readability-identifier-naming.NamespaceCase: camelBack
+  readability-identifier-naming.TemplateParameterCase: CamelCase
+  readability-identifier-naming.PrivateMemberSuffix: ''
+  readability-identifier-naming.ProtectedMemberSuffix: ''

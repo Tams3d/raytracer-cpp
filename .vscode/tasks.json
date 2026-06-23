@@ -1,0 +1,57 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "compile",
+      "type": "shell",
+      "command": "make",
+      "args": ["compile"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "detail": "Compile with GCC"
+    },
+    {
+      "label": "run",
+      "type": "shell",
+      "command": "make",
+      "args": ["run"],
+      "group": "none",
+      "detail": "Compile + run"
+    },
+    {
+      "label": "format",
+      "type": "shell",
+      "command": "make",
+      "args": ["format"],
+      "group": "none",
+      "detail": "Format all sources"
+    },
+    {
+      "label": "lint",
+      "type": "shell",
+      "command": "make",
+      "args": ["lint"],
+      "group": "none",
+      "detail": "Run clang-tidy"
+    },
+    {
+      "label": "check",
+      "type": "shell",
+      "command": "make",
+      "args": ["check"],
+      "group": "none",
+      "detail": "Format + lint + cppcheck"
+    },
+    {
+      "label": "clean",
+      "type": "shell",
+      "command": "make",
+      "args": ["clean"],
+      "group": "none",
+      "detail": "Remove build artifacts"
+    }
+  ]
+}

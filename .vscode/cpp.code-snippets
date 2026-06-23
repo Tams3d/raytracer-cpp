@@ -1,0 +1,106 @@
+{
+  "main": {
+    "prefix": "main",
+    "body": [
+      "#include <iostream>",
+      "",
+      "int main()",
+      "{",
+      "  ${0}",
+      "",
+      "  return 0;",
+      "}"
+    ],
+    "description": "main function"
+  },
+  "class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name}",
+      "{",
+      "public:",
+      "  ${1:Name}() = default;",
+      "  ~${1:Name}() = default;",
+      "",
+      "  ${1:Name}(const ${1:Name} &) = delete;",
+      "  ${1:Name} &operator=(const ${1:Name} &) = delete;",
+      "  ${1:Name}(${1:Name} &&) = delete;",
+      "  ${1:Name} &operator=(${1:Name} &&) = delete;",
+      "",
+      "private:",
+      "  ${0}",
+      "};"
+    ],
+    "description": "class skeleton (non-copyable)"
+  },
+  "struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name}",
+      "{",
+      "  ${0}",
+      "};"
+    ],
+    "description": "struct"
+  },
+  "enum": {
+    "prefix": "enum",
+    "body": [
+      "enum class ${1:Name}",
+      "{",
+      "  ${0}",
+      "};"
+    ],
+    "description": "enum class"
+  },
+  "header": {
+    "prefix": "header",
+    "body": [
+      "#ifndef ${1:${TM_FILENAME_BASE/(.*)/${1:/upcase}/}}_H",
+      "#define ${1:${TM_FILENAME_BASE/(.*)/${1:/upcase}/}}_H",
+      "",
+      "${0}",
+      "",
+      "#endif"
+    ],
+    "description": "header guard"
+  },
+  "namespace": {
+    "prefix": "ns",
+    "body": [
+      "namespace ${1:name}",
+      "{",
+      "${0}",
+      "}"
+    ],
+    "description": "namespace"
+  },
+  "test": {
+    "prefix": "test",
+    "body": [
+      "void test_${1:name}()",
+      "{",
+      "  ${0}",
+      "}"
+    ],
+    "description": "test function"
+  },
+  "range_for": {
+    "prefix": "forr",
+    "body": [
+      "for (const auto &${1:item} : ${2:container})",
+      "  ${0}"
+    ],
+    "description": "range-based for loop"
+  },
+  "lambda": {
+    "prefix": "lambda",
+    "body": [
+      "[${1:capture}](${2:params}) -> ${3:void}",
+      "{",
+      "  ${0}",
+      "}"
+    ],
+    "description": "lambda expression"
+  }
+}
