@@ -8,11 +8,12 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(SDL3_DIR "${CMAKE_SOURCE_DIR}/extern/SDL3-3.4.10")
 
-add_executable(raytracer src/main.cpp src/CApp.cpp)
-
+file(GLOB SOURCES ${CMAKE_SOURCE_DIR}/src/*.cpp)
+add_executable(raytracer ${SOURCES})
 target_include_directories(raytracer PRIVATE
     ${CMAKE_SOURCE_DIR}/include
-    ${SDL3_DIR}/include)
+    ${SDL3_DIR}/include
+    ${CMAKE_SOURCE_DIR}/extern/eigen)
 
 target_link_directories(raytracer PRIVATE ${SDL3_DIR}/lib)
 target_link_libraries(raytracer SDL3)

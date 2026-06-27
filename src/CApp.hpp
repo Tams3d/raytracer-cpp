@@ -1,7 +1,5 @@
-// Manages the app window, drawing, and the main loop
-
-#ifndef CAPP_H
-#define CAPP_H
+#ifndef CAPP_HPP
+#define CAPP_HPP
 
 #include "./Image.hpp"
 #include "Scene.hpp"
@@ -19,13 +17,10 @@ class CApp {
         void onRender();
         void onExit();
 
-        bool mJustResized = false;
         Image mImage;
         Scene mScene;
 
     private:
-        static bool onResizeEvent(void *userdata, SDL_Event *event);
-
         bool isRunning;
         SDL_Window *pWindow;
         SDL_Renderer *pRenderer;

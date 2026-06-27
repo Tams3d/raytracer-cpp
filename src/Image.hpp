@@ -9,35 +9,30 @@ class Image {
         Image();
         ~Image();
 
-        void init(int xSize, int ySize, SDL_Renderer *pRenderer);
-
-        void resize(int xSize, int ySize);
-
-        void setPixel(int x, int y, double red, double green, double blue);
-
+        void init(int width, int height, SDL_Renderer *renderer);
+        void resize(int width, int height);
+        void setPixel(int x, int y, float red, float green, float blue);
         void display();
-
         void releaseTexture();
 
         int getXSize() const;
         int getYSize() const;
 
-        void initTexture();
-
-        Uint32 convertColor(double red, double green, double blue);
-
     private:
-        int m_xSize;
-        int m_ySize;
+        void initTexture();
+        Uint32 convertColor(float red, float green, float blue);
 
-        std::vector<std::vector<double>> m_rChannel;
-        std::vector<std::vector<double>> m_gChannel;
-        std::vector<std::vector<double>> m_bChannel;
+        int xSize;
+        int ySize;
 
-        SDL_Texture *m_pTexture;
-        SDL_Renderer *m_pRenderer;
+        std::vector<float> rChannel;
+        std::vector<float> gChannel;
+        std::vector<float> bChannel;
 
-        const SDL_PixelFormatDetails *m_pixelFormat;
+        SDL_Texture *pTexture;
+        SDL_Renderer *pRenderer;
+
+        const SDL_PixelFormatDetails *pixelFormat;
 };
 
 #endif

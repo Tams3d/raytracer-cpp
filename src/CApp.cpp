@@ -1,28 +1,17 @@
 #include "CApp.hpp"
+#include "Camera.hpp"
+#include "SDL3/SDL_render.h"
+#include <iostream>
 
 CApp::CApp() : isRunning(true), pWindow(nullptr), pRenderer(nullptr) {}
 
-bool CApp::onResizeEvent(void *userdata, SDL_Event *event) {
-    if (event->type == SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED) {
-        auto *app = static_cast<CApp *>(userdata);
-        app->mImage.resize(event->window.data1, event->window.data2);
-        app->mJustResized = true;
-        app->onRender();
-    }
-    return true;
-}
-
 bool CApp::onInit() {
-    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
         return false;
     }
 
-    int width = 960;
-    int height = 540;
-
-    pWindow =
-        SDL_CreateWindow("RayTracer", width, height, SDL_WINDOW_RESIZABLE);
+    pWindow = SDL_CreateWindow("RayTracer", 960, 540, 0);
     if (!pWindow) {
         SDL_Log("Window creation failed: %s", SDL_GetError());
         SDL_Quit();
@@ -38,11 +27,13 @@ bool CApp::onInit() {
         return false;
     }
 
+    int width, height;
     SDL_GetWindowSizeInPixels(pWindow, &width, &height);
     mImage.init(width, height, pRenderer);
 
-    // Runs inside the OS modal resize loop for live updates while dragging
-    SDL_AddEventWatch(onResizeEvent, this);
+    mScene.render(mImage);
+    mImage.display();
+    SDL_RenderPresent(pRenderer);
 
     return true;
 }
@@ -58,9 +49,7 @@ int CApp::onExecute() {
             onEvent(&event);
         }
         onLoop();
-        if (!mJustResized)
-            onRender();
-        mJustResized = false;
+        onRender();
     }
 
     onExit();
@@ -71,15 +60,11 @@ void CApp::onEvent(const SDL_Event *event) {
     if (event->type == SDL_EVENT_QUIT) {
         isRunning = false;
     }
-    // SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED handled by onResizeEvent
 }
 
 void CApp::onLoop() {}
 
 void CApp::onRender() {
-    SDL_SetRenderDrawColor(pRenderer, 0, 0, 0, 255);
-    SDL_RenderClear(pRenderer);
-    mScene.render(mImage);
     mImage.display();
     SDL_RenderPresent(pRenderer);
 }

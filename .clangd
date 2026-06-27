@@ -4,5 +4,6 @@ CompileFlags:
     - -std=c++23
     - -Iinclude
     - -Iextern/SDL3-3.4.10/include
+    - -Iextern/eigen
     - -Wall
     - -Wextra
