@@ -49,15 +49,23 @@ make check    format + lint + cppcheck
 make clean    remove build/ bin/
 ```
 
+## done
+
+- [x] 3D math stuff (using Eigen library)
+- [x] ray hits sphere detection
+- [x] camera looking at things, Z-up coordinate system
+- [x] image on screen with SDL3
+- [x] app window, event loop, render
+- [x] point light with smooth falloff
+- [x] multiple objects and lights in scene
+
 ## todo
 
-- [ ] vec3 math library
-- [ ] ray + sphere intersection
-- [ ] camera
-- [ ] img output
-- [ ] SDL3 display
-- [ ] materials
-- [ ] anti-aliasing
+- [ ] shadows (objects blocking light)
+- [ ] materials (shiny, diffuse, glass etc)
+- [ ] anti-aliasing (fix jagged edges)
+- [ ] BVH (speed up rendering big scenes)
+- [ ] more shapes (planes, cubes, suzzane, etc)
 - [ ] idk wat more???
 
 ## disclaimer
