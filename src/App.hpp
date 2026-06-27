@@ -1,14 +1,14 @@
-#ifndef CAPP_HPP
-#define CAPP_HPP
+#ifndef APP_HPP
+#define APP_HPP
 
 #include "./Image.hpp"
 #include "Scene.hpp"
 #include <SDL3/SDL.h>
 
-class CApp {
+class App {
     public:
-        CApp();
-        ~CApp() = default;
+        App();
+        ~App() = default;
 
         int onExecute();
         bool onInit();

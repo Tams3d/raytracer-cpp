@@ -38,10 +38,10 @@ class Camera {
         float viewWidth;
         float viewHeight;
 
-        Eigen::Vector3f alignmentVector;
-        Eigen::Vector3f projectionScreenU;
-        Eigen::Vector3f projectionScreenV;
-        Eigen::Vector3f projectionScreenCenter;
+        Eigen::Vector3f forward;
+        Eigen::Vector3f screenU;
+        Eigen::Vector3f screenV;
+        Eigen::Vector3f screenCenter;
 };
 
 #endif

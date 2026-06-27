@@ -1,11 +1,9 @@
-#include "CApp.hpp"
-#include "Camera.hpp"
+#include "App.hpp"
 #include "SDL3/SDL_render.h"
-#include <iostream>
 
-CApp::CApp() : isRunning(true), pWindow(nullptr), pRenderer(nullptr) {}
+App::App() : isRunning(true), pWindow(nullptr), pRenderer(nullptr) {}
 
-bool CApp::onInit() {
+bool App::onInit() {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
         return false;
@@ -38,7 +36,7 @@ bool CApp::onInit() {
     return true;
 }
 
-int CApp::onExecute() {
+int App::onExecute() {
     if (!onInit()) {
         return -1;
     }
@@ -56,20 +54,20 @@ int CApp::onExecute() {
     return 0;
 }
 
-void CApp::onEvent(const SDL_Event *event) {
+void App::onEvent(const SDL_Event *event) {
     if (event->type == SDL_EVENT_QUIT) {
         isRunning = false;
     }
 }
 
-void CApp::onLoop() {}
+void App::onLoop() {}
 
-void CApp::onRender() {
+void App::onRender() {
     mImage.display();
     SDL_RenderPresent(pRenderer);
 }
 
-void CApp::onExit() {
+void App::onExit() {
     mImage.releaseTexture();
 
     if (pRenderer) {

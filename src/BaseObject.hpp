@@ -11,8 +11,8 @@ class BaseObject {
         virtual ~BaseObject();
 
         virtual bool testIntersections(const Ray &castRay,
-                                       Eigen::Vector3f &intersectionPoint,
-                                       Eigen::Vector3f &localNormal,
+                                       Eigen::Vector3f &hitPoint,
+                                       Eigen::Vector3f &hitNormal,
                                        Eigen::Vector3f &localColour);
 
         template <typename T>

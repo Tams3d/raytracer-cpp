@@ -1,14 +1,13 @@
-#include "SphereObj.hpp"
+#include "Sphere.hpp"
 #include <Eigen/Core>
 
-SphereObj::SphereObj() {}
+Sphere::Sphere() {}
 
-SphereObj::~SphereObj() {}
+Sphere::~Sphere() {}
 
-bool SphereObj::testIntersections(const Ray &castRay,
-                                  Eigen::Vector3f &intersectionPoint,
-                                  Eigen::Vector3f &localNormal,
-                                  Eigen::Vector3f &localColour) {
+bool Sphere::testIntersections(const Ray &castRay, Eigen::Vector3f &hitPoint,
+                               Eigen::Vector3f &hitNormal,
+                               Eigen::Vector3f &localColour) {
     Eigen::Vector3f vhat = castRay.direction.normalized();
 
     float b = 2.0f * castRay.origin.dot(vhat);
@@ -28,9 +27,9 @@ bool SphereObj::testIntersections(const Ray &castRay,
 
     float t = (t1 < t2) ? t1 : t2;
 
-    intersectionPoint = castRay.origin + t * vhat;
-    localNormal = intersectionPoint;
-    localNormal.normalize();
+    hitPoint = castRay.origin + t * vhat;
+    hitNormal = hitPoint;
+    hitNormal.normalize();
     localColour = Eigen::Vector3f(1.0f, 0.0f, 0.0f);
 
     return true;

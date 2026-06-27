@@ -1,6 +1,6 @@
-#include "CApp.hpp"
+#include "App.hpp"
 
 int main() {
-    CApp app;
+    App app;
     return app.onExecute();
 }

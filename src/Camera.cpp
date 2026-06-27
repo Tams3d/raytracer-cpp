@@ -53,15 +53,15 @@ const Eigen::Vector3f &Camera::getUp() const {
 }
 
 Eigen::Vector3f Camera::getU() const {
-    return projectionScreenU;
+    return screenU;
 }
 
 Eigen::Vector3f Camera::getV() const {
-    return projectionScreenV;
+    return screenV;
 }
 
 Eigen::Vector3f Camera::getViewCenter() const {
-    return projectionScreenCenter;
+    return screenCenter;
 }
 
 float Camera::getLength() const {
@@ -77,24 +77,23 @@ float Camera::getViewHeight() const {
 }
 
 void Camera::updateCameraGeometry() {
-    alignmentVector = lookAt - position;
-    alignmentVector.normalize();
+    forward = lookAt - position;
+    forward.normalize();
 
-    projectionScreenU = alignmentVector.cross(up);
-    projectionScreenU.normalize();
-    projectionScreenV = projectionScreenU.cross(alignmentVector);
-    projectionScreenV.normalize();
+    screenU = forward.cross(up);
+    screenU.normalize();
+    screenV = screenU.cross(forward);
+    screenV.normalize();
 
-    projectionScreenCenter = position + alignmentVector * length;
+    screenCenter = position + forward * length;
 
-    projectionScreenU = projectionScreenU * viewWidth;
-    projectionScreenV = projectionScreenV * viewHeight;
+    screenU = screenU * viewWidth;
+    screenV = screenV * viewHeight;
 }
 
 bool Camera::generateRay(float screenX, float screenY, Ray &cameraRay) const {
-    Eigen::Vector3f pixelPosition = projectionScreenCenter +
-                                    projectionScreenU * screenX +
-                                    projectionScreenV * screenY;
+    Eigen::Vector3f pixelPosition =
+        screenCenter + screenU * screenX + screenV * screenY;
 
     Eigen::Vector3f direction = (pixelPosition - position).normalized();
     cameraRay.origin = position;

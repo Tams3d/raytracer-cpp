@@ -1,10 +1,14 @@
 #ifndef SCENE_HPP
 #define SCENE_HPP
 
+#include "BaseLight.hpp"
+#include "BaseObject.hpp"
 #include "Camera.hpp"
 #include "Image.hpp"
-#include "SphereObj.hpp"
-#include <SDL3/SDL.h>
+#include "PointLight.hpp"
+
+#include <memory>
+#include <vector>
 
 class Scene {
     public:
@@ -14,7 +18,8 @@ class Scene {
 
     private:
         Camera camera;
-        SphereObj testSphere;
+        std::vector<std::shared_ptr<BaseObject>> objects;
+        std::vector<std::shared_ptr<BaseLight>> lights;
 };
 
 #endif
