@@ -8,10 +8,12 @@ Sphere::~Sphere() {}
 bool Sphere::testIntersections(const Ray &castRay, Eigen::Vector3f &hitPoint,
                                Eigen::Vector3f &hitNormal,
                                Eigen::Vector3f &localColour) {
-    Eigen::Vector3f vhat = castRay.direction.normalized();
+    Ray localRay = transform.transform(castRay, TransformDirection::Backward);
 
-    float b = 2.0f * castRay.origin.dot(vhat);
-    float c = castRay.origin.dot(castRay.origin) - 1.0f;
+    Eigen::Vector3f vhat = localRay.direction.normalized();
+
+    float b = 2.0f * localRay.origin.dot(vhat);
+    float c = localRay.origin.dot(localRay.origin) - 1.0f;
 
     float discriminant = b * b - 4.0f * c;
 
@@ -27,10 +29,14 @@ bool Sphere::testIntersections(const Ray &castRay, Eigen::Vector3f &hitPoint,
 
     float t = (t1 < t2) ? t1 : t2;
 
-    hitPoint = castRay.origin + t * vhat;
-    hitNormal = hitPoint;
+    Eigen::Vector3f localHitPoint = localRay.origin + t * vhat;
+
+    hitPoint = transform.transform(localHitPoint, TransformDirection::Forward);
+
+    hitNormal = transform.applyNormal(localHitPoint);
     hitNormal.normalize();
-    localColour = Eigen::Vector3f(1.0f, 0.0f, 0.0f);
+
+    localColour = basecolor[0];
 
     return true;
 }

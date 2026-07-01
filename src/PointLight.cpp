@@ -1,8 +1,9 @@
 #include "PointLight.hpp"
-#include <cmath>
+#include <memory>
+#include <vector>
 
 PointLight::PointLight() : BaseLight() {
-    colour = Eigen::Vector3f(1.0f, 1.0f, 1.0f);
+    colour = Eigen::Vector3f(255.0f, 255.0f, 255.0f);
     intensity = 1.0f;
 }
 
@@ -16,18 +17,33 @@ bool PointLight::computeIllumination(
     Eigen::Vector3f lightDir = (location - hitPoint).normalized();
 
     float ndotL = hitNormal.dot(lightDir);
-    ndotL = std::clamp(ndotL, 0.0f, 1.0f);
 
-    float angle = std::acos(ndotL);
+    if (ndotL > 0.0f) {
+        bool shadowed = false;
+        Eigen::Vector3f startPoint = hitPoint + hitNormal * 0.0001f;
+        Ray shadowRay(startPoint, startPoint + lightDir);
 
-    if (angle > 1.5708f) {
-        outColour = colour;
-        outIntensity = 0.0f;
-        return false;
+        Eigen::Vector3f shadowIntPoint;
+        Eigen::Vector3f shadowLocalNormal;
+        Eigen::Vector3f shadowLocalColour;
+
+        for (const auto &obj : objects) {
+            if (obj.get() != currentObject.get()) {
+                if (obj->testIntersections(shadowRay, shadowIntPoint,
+                                           shadowLocalNormal,
+                                           shadowLocalColour)) {
+                    shadowed = true;
+                    break;
+                }
+            }
+        }
+
+        if (!shadowed) {
+            outColour = colour;
+            outIntensity = intensity * ndotL;
+            return true;
+        }
     }
 
-    outColour = colour;
-    outIntensity = intensity * (1.0f - (angle / 1.5708f));
-
-    return true;
+    return false;
 }

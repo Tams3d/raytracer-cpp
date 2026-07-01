@@ -1,6 +1,7 @@
 #ifndef BASEOBJECT_HPP
 #define BASEOBJECT_HPP
 
+#include "GTform.hpp"
 #include "Ray.hpp"
 #include <Eigen/Core>
 #include <cmath>
@@ -9,6 +10,8 @@ class BaseObject {
     public:
         BaseObject();
         virtual ~BaseObject();
+
+        void setTransform(const GTform &transform);
 
         virtual bool testIntersections(const Ray &castRay,
                                        Eigen::Vector3f &hitPoint,
@@ -23,6 +26,7 @@ class BaseObject {
         }
 
         Eigen::Vector3f basecolor[3];
+        GTform transform;
 };
 
 #endif
